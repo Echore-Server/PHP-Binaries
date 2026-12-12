@@ -40,6 +40,7 @@ EXT_XXHASH_VERSION="0.2.1"
 EXT_ARRAYDEBUG_VERSION="0.2.2"
 EXT_ENCODING_VERSION="1.0.1"
 EXT_WEBRTC_VERSION="0.3.1"
+EXT_MONGODB_VERSION="2.5.10"
 
 EXT_IGBINARY_VERSION_PHP85="3.2.17RC1"
 EXT_IGBINARY_VERSION_PHP86="2b1f5d62e3037b07c2a46499ac32091cdb41fb40"
@@ -1222,6 +1223,9 @@ get_github_extension "encoding" "$EXT_ENCODING_VERSION" "axolotl-pm" "ext-encodi
 
 get_github_extension "webrtc" "$EXT_WEBRTC_VERSION" "axolotl-pm" "ext-webrtc"
 
+get_extension_tar_gz "mongodb" "$EXT_MONGODB_VERSION" "https://github.com/mongodb/mongo-php-driver/releases/download/$EXT_MONGODB_VERSION/mongodb-$EXT_MONGODB_VERSION.tgz" "mongodb-$EXT_MONGODB_VERSION"
+rm -f "$BUILD_DIR/php/package.xml"
+
 cafile=""
 if [[ "$COMPILE_TARGET" == "mac"* ]]; then
 	cafile="/etc/ssl/cert.pem"
@@ -1327,6 +1331,12 @@ else
 	HAS_PIC="--with-pic"
 fi
 
+if [ "$COMPILE_FOR_ANDROID" == "yes" ]; then
+	HAVE_MONGODB_CSE="no"
+else
+	HAVE_MONGODB_CSE="yes"
+fi
+
 if [ "$FSANITIZE_OPTIONS" != "" ]; then
 	CFLAGS="$CFLAGS -fsanitize=$FSANITIZE_OPTIONS -fno-omit-frame-pointer"
 	CXXFLAGS="$CXXFLAGS -fsanitize=$FSANITIZE_OPTIONS -fno-omit-frame-pointer"
@@ -1392,6 +1402,14 @@ $HAVE_MYSQLI \
 --enable-encoding \
 --enable-webrtc \
 --with-libdatachannel="$INSTALL_DIR" \
+--enable-mongodb \
+--with-mongodb-system-libs=no \
+--with-mongodb-ssl=openssl \
+--with-mongodb-zlib=system \
+--with-mongodb-snappy=no \
+--with-mongodb-zstd=no \
+--with-mongodb-sasl=no \
+--with-mongodb-client-side-encryption="$HAVE_MONGODB_CSE" \
 $HAVE_VALGRIND \
 $CONFIGURE_FLAGS >> "$DIR/install.log" 2>&1
 write_compile

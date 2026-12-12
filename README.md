@@ -1,14 +1,16 @@
-# PHP binaries & PHP build scripts for PocketMine-MP
-[![Build status](https://github.com/axolotl-pm/PHP-Binaries/actions/workflows/main.yml/badge.svg)](https://github.com/axolotl-pm/PHP-Binaries/actions/workflows/main.yml)
+# PHP binaries & PHP build scripts for PocketMine-MP / Anechoic
+[![Build status](https://github.com/Echore-Server/PHP-Binaries/actions/workflows/main.yml/badge.svg)](https://github.com/Echore-Server/PHP-Binaries/actions/workflows/main.yml)
+
+This fork tracks `axolotl-pm/PHP-Binaries` (with `ext-webrtc` for NetherNet support) and additionally bundles the `mongodb` extension.
 
 ## Prebuilt binaries
 ### Actively updated "latest" URLs
-- [PM5 default](https://github.com/axolotl-pm/PHP-Binaries/releases/tag/pm5-latest)
-- [PM5 PHP 8.2](https://github.com/axolotl-pm/PHP-Binaries/releases/tag/pm5-php-8.2-latest) (Deprecated)
-- [PM5 PHP 8.3](https://github.com/axolotl-pm/PHP-Binaries/releases/tag/pm5-php-8.3-latest) (Deprecated)
-- [PM5 PHP 8.4](https://github.com/axolotl-pm/PHP-Binaries/releases/tag/pm5-php-8.4-latest) (default for PM 5.0+)
-- [PM5 PHP 8.5](https://github.com/axolotl-pm/PHP-Binaries/releases/tag/pm5-php-8.5-latest)
-- [PM5 PHP 8.6](https://github.com/axolotl-pm/PHP-Binaries/releases/tag/pm5-php-8.6-latest) (Experimental!)
+- [PM5 default](https://github.com/Echore-Server/PHP-Binaries/releases/tag/pm5-latest)
+- [PM5 PHP 8.2](https://github.com/Echore-Server/PHP-Binaries/releases/tag/pm5-php-8.2-latest) (Deprecated)
+- [PM5 PHP 8.3](https://github.com/Echore-Server/PHP-Binaries/releases/tag/pm5-php-8.3-latest) (Deprecated)
+- [PM5 PHP 8.4](https://github.com/Echore-Server/PHP-Binaries/releases/tag/pm5-php-8.4-latest) (default for PM 5.0+)
+- [PM5 PHP 8.5](https://github.com/Echore-Server/PHP-Binaries/releases/tag/pm5-php-8.5-latest)
+- [PM5 PHP 8.6](https://github.com/Echore-Server/PHP-Binaries/releases/tag/pm5-php-8.6-latest) (Experimental!)
 
 ### Legacy binaries, no longer updated
 - [PM4 PHP 8.0](https://github.com/axolotl-pm/PHP-Binaries/releases/tag/pm4-php-8.0-latest) (default for PM 4.0+)
@@ -118,6 +120,8 @@ This script doesn't accept parameters, but the following environment variables a
 | [xxhash](https://github.com/axolotl-pm/ext-xxhash/releases) | Not currently used | Could be replaced by `hash()` in recent versions of PHP but this extension has much better performance |
 | [arraydebug](https://github.com/axolotl-pm/ext-arraydebug/tags) | Debugging array hash collisions | |
 | [encoding](https://github.com/axolotl-pm/ext-encoding/releases) | Disk & network data encoding & decoding | Significantly faster alternative to [BinaryUtils](https://github.com/pmmp/BinaryUtils) |
+| [webrtc](https://github.com/axolotl-pm/ext-webrtc/releases) | NetherNet (WebRTC) network transport | Required for Minecraft Bedrock 1.26.60+ |
+| [mongodb](https://github.com/mongodb/mongo-php-driver/releases) | MongoDB database driver | Added for Echore/Anechoic servers |
 
 ### Misc
 

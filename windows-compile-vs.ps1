@@ -31,6 +31,7 @@ $PHP_XDEBUG_VER="3.5.0"
 $PHP_ARRAYDEBUG_VER="0.2.2"
 $PHP_ENCODING_VER="1.0.1"
 $PHP_WEBRTC_VER="0.3.1"
+$PHP_MONGODB_VER="2.5.10"
 
 $PHP_IGBINARY_VER_PHP85="3.2.17RC1"
 $PHP_IGBINARY_VER_PHP86="2b1f5d62e3037b07c2a46499ac32091cdb41fb40"
@@ -535,6 +536,18 @@ function download-php-extensions {
     get-github-extension "encoding"              $PHP_ENCODING_VER              "axolotl-pm" "ext-encoding"
     get-github-extension "webrtc"                $PHP_WEBRTC_VER                "axolotl-pm" "ext-webrtc"
 
+    write-library "php-ext mongodb" $PHP_MONGODB_VER
+    write-download
+    $mongodb_file = download-file "https://github.com/mongodb/mongo-php-driver/releases/download/$PHP_MONGODB_VER/mongodb-$PHP_MONGODB_VER.tgz" "php-ext-mongodb"
+    write-extracting
+    tar -xzf $mongodb_file >> $log_file 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        pm-fatal-error "Failed to extract $mongodb_file"
+    }
+    Remove-Item -Force "package.xml" -ErrorAction SilentlyContinue
+    Move-Item "mongodb-$PHP_MONGODB_VER" "mongodb"
+    write-done
+
     write-library "php-ext crypto" $PHP_CRYPTO_VER
     write-download
     (& cmd.exe /c "git clone https://github.com/axolotl-pm/php-crypto.git crypto 2>&1") >> $log_file
@@ -603,6 +616,8 @@ sdk-command "configure^`
     --enable-igbinary=shared^`
     --enable-json^`
     --enable-mbstring^`
+    --enable-mongodb=shared^`
+    --with-mongodb-sasl=no^`
     --enable-morton^`
     --enable-opcache^`
     --enable-opcache-jit=$PHP_JIT_ENABLE_ARG^`
@@ -689,6 +704,7 @@ append-file-utf8 "extension=php_crypto.dll" $php_ini
 append-file-utf8 "extension=php_libdeflate.dll" $php_ini
 append-file-utf8 "extension=php_encoding.dll" $php_ini
 append-file-utf8 "extension=php_webrtc.dll" $php_ini
+append-file-utf8 "extension=php_mongodb.dll" $php_ini
 append-file-utf8 "igbinary.compact_strings=0" $php_ini
 if ($PHP_VERSION_ID -lt 80500) {
     append-file-utf8 "zend_extension=php_opcache.dll" $php_ini
