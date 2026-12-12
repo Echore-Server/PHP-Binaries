@@ -618,6 +618,7 @@ sdk-command "configure^`
     --enable-mbstring^`
     --enable-mongodb=shared^`
     --with-mongodb-sasl=no^`
+    --with-mongodb-client-side-encryption=yes^`
     --enable-morton^`
     --enable-opcache^`
     --enable-opcache-jit=$PHP_JIT_ENABLE_ARG^`
