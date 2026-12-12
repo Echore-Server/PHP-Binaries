@@ -546,6 +546,20 @@ function download-php-extensions {
     }
     Remove-Item -Force "package.xml" -ErrorAction SilentlyContinue
     Move-Item "mongodb-$PHP_MONGODB_VER" "mongodb"
+    $mongodb_config_w32 = Get-Content -Raw "mongodb\config.w32"
+    $mongodb_old1 = "create_folder_recursive(FSO.BuildPath(get_define('BUILD_DIR'), dir));"
+    $mongodb_old2 = 'ADD_SOURCES(configure_module_dirname + dir, file_list, "mongodb", dir);'
+    if (!$mongodb_config_w32.Contains($mongodb_old1) -or !$mongodb_config_w32.Contains($mongodb_old2)) {
+        pm-fatal-error "Failed to patch mongodb\config.w32"
+    }
+    $mongodb_config_w32 = $mongodb_config_w32.Replace(
+        $mongodb_old1,
+        "if (typeof MONGODB_OBJ_IDX === 'undefined') { MONGODB_OBJ_IDX = 0; } var _mobj = 'm' + (++MONGODB_OBJ_IDX); create_folder_recursive(FSO.BuildPath(get_define('BUILD_DIR'), _mobj));"
+    ).Replace(
+        $mongodb_old2,
+        'ADD_SOURCES(configure_module_dirname + dir, file_list, "mongodb", _mobj);'
+    )
+    Set-Content -Path "mongodb\config.w32" -Value $mongodb_config_w32 -Encoding ascii
     write-done
 
     write-library "php-ext crypto" $PHP_CRYPTO_VER
